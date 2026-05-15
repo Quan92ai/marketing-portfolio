@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Marketing Portfolio - Buffer Affiliate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255,107,107,0.3);
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #1e3c72;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .tool-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .tool-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .blog-section {
+            background-color: white;
+            padding: 60px 0;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .blog-content {
+            padding: 20px;
+        }
+
+        .blog-content h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .blog-content p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        .about-section {
+            background-color: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            color: #666;
+            border-bottom: 1px solid #eee;
+        }
+
+        .features-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">📱 Social Media Pro</div>
+                <ul>
+                    <li><a href="#about">Về tôi</a></li>
+                    <li><a href="case-studies.html">Case Studies</a></li>
+                    <li><a href="services.html">Dịch vụ</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Liên hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Tối ưu hóa Mạng xã hội của bạn</h1>
+            <p>Chiến lược nội dung thông minh + Công cụ tự động hóa = Tăng trưởng bền vững</p>
+            <a href="#tools" class="cta-button">Khám phá ngay</a>
+        </div>
+    </section>
+
+    <section class="section about-section" id="about">
+        <div class="container">
+            <h2>Về tôi</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Chuyên gia Quản lý Mạng xã hội</h3>
+                    <p>Tôi là một chuyên gia marketing số với niềm đam mê giúp các doanh nghiệp nhỏ và cá nhân xây dựng sự hiện diện mạnh mẽ trên mạng xã hội.</p>
+                    <p>Tôi tin rằng sự sáng tạo không nên bị cản trở bởi các tác vụ lặp đi lặp lại. Đó là lý do tôi luôn tìm kiếm và thử nghiệm các công cụ tự động hóa hàng đầu để giúp quy trình làm việc trở nên hiệu quả hơn.</p>
+                    <ul class="features-list">
+                        <li>Chiến lược nội dung tùy chỉnh</li>
+                        <li>Quản lý đa nền tảng</li>
+                        <li>Phân tích hiệu quả chi tiết</li>
+                        <li>Tối ưu hóa thời gian đăng bài</li>
+                    </ul>
+                </div>
+                <div>
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px;">
+                        Hình ảnh chuyên nghiệp
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="tools">
+        <div class="container">
+            <h2>Công cụ Yêu thích của tôi</h2>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>🔵 Buffer</h3>
+                    <p><strong>Lý do yêu thích:</strong> Buffer là công cụ quản lý mạng xã hội tốt nhất mà tôi từng dùng. Giao diện đơn giản, tính năng mạnh mẽ, và đặc biệt là sự minh bạch về giá cả.</p>
+                    <p><strong>Tính năng chính:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Lên lịch bài viết tự động</li>
+                        <li>Phân tích hiệu quả chi tiết</li>
+                        <li>Hỗ trợ đa nền tảng</li>
+                        <li>AI Assistant tạo nội dung</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <h3>🎨 Canva</h3>
+                    <p><strong>Lý do yêu thích:</strong> Thiết kế không bao giờ dễ dàng đến thế. Canva giúp tôi tạo nội dung trực quan đẹp mắt chỉ trong vài phút.</p>
+                    <p><strong>Tính năng chính:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Hàng ngàn mẫu sẵn</li>
+                        <li>Dễ sử dụng cho người mới</li>
+                        <li>Thư viện ảnh miễn phí</li>
+                        <li>Xuất nhiều định dạng</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <h3>📊 Notion</h3>
+                    <p><strong>Lý do yêu thích:</strong> Notion là "bộ não" của tôi. Tôi dùng nó để lên kế hoạch nội dung, theo dõi dự án, và tổ chức mọi thứ.</p>
+                    <p><strong>Tính năng chính:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Tạo content calendar</li>
+                        <li>Quản lý dự án linh hoạt</li>
+                        <li>Cơ sở dữ liệu tùy chỉnh</li>
+                        <li>Hợp tác nhóm dễ dàng</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section blog-section" id="blog">
+        <div class="container">
+            <h2>Blog & Hướng dẫn</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">Tại sao dùng Buffer?</div>
+                    <div class="blog-content">
+                        <h3>Tại sao Buffer là công cụ tốt nhất cho người mới?</h3>
+                        <p>Buffer không chỉ là một công cụ lên lịch bài viết. Nó là một trợ thủ đắc lực giúp bạn tiết kiệm hàng giờ mỗi tuần...</p>
+                        <a href="#" class="read-more">Đọc thêm →</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">Mẹo lên lịch</div>
+                    <div class="blog-content">
+                        <h3>10 Mẹo lên lịch bài viết hiệu quả</h3>
+                        <p>Lên lịch bài viết không phải là một nghệ thuật. Đó là một khoa học. Hãy khám phá 10 mẹo giúp bạn tối ưu hóa...</p>
+                        <a href="#" class="read-more">Đọc thêm →</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">So sánh công cụ</div>
+                    <div class="blog-content">
+                        <h3>Buffer vs Hootsuite: Cuộc chiến công cụ</h3>
+                        <p>Bạn đang lúng túng giữa Buffer và Hootsuite? Bài viết này sẽ giúp bạn chọn công cụ phù hợp nhất...</p>
+                        <a href="#" class="read-more">Đọc thêm →</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">Phân tích dữ liệu</div>
+                    <div class="blog-content">
+                        <h3>Cách đọc Analytics để tăng engagement</h3>
+                        <p>Analytics có vẻ phức tạp, nhưng thực ra rất đơn giản. Hãy học cách đọc dữ liệu để tối ưu hóa bài viết...</p>
+                        <a href="#" class="read-more">Đọc thêm →</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">Workflow tối ưu</div>
+                    <div class="blog-content">
+                        <h3>Workflow tối ưu: Plan → Create → Schedule → Analyze</h3>
+                        <p>Quy trình làm việc hiệu quả là chìa khóa thành công. Tôi sẽ chia sẻ quy trình tôi sử dụng mỗi ngày...</p>
+                        <a href="#" class="read-more">Đọc thêm →</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">Tăng trưởng</div>
+                    <div class="blog-content">
+                        <h3>Từ 0 đến 1000 followers: Chiến lược tôi dùng</h3>
+                        <p>Tăng trưởng followers không phải là may mắn. Đó là kết quả của chiến lược đúng đắn. Hãy khám phá...</p>
+                        <a href="#" class="read-more">Đọc thêm →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="container">
+            <h2>Liên hệ & Hợp tác</h2>
+            <div style="text-align: center; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <p style="font-size: 18px; margin-bottom: 20px;">Bạn muốn hợp tác hoặc tìm hiểu thêm về dịch vụ của tôi?</p>
+                <p style="color: #666; margin-bottom: 20px;">Tôi luôn sẵn sàng giúp bạn xây dựng chiến lược mạng xã hội hiệu quả.</p>
+                <a href="mailto:contact@example.com" class="cta-button">Gửi email cho tôi</a>
+                <p style="margin-top: 20px; color: #999;">
+                    <strong>Đặc biệt:</strong> Nếu bạn quan tâm đến Buffer, hãy sử dụng link affiliate của tôi để nhận ưu đãi đặc biệt!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Social Media Marketing Portfolio. Tất cả quyền được bảo lưu.</p>
+            <p style="margin-top: 10px; font-size: 14px;">Website: <strong>social-media-pro.manus.im</strong></p>
+            <p style="margin-top: 5px; font-size: 14px;">Được xây dựng với ❤️ để giúp bạn thành công trên mạng xã hội.</p>
+        </div>
+    </footer>
+</body>
+</html>
